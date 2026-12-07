@@ -527,11 +527,11 @@ function toggleKey(btn){
   });
 }
 </script>
-<div id="as"><button id="asb" type="button">▶ גלילה אוטומטית</button><label>מהירות <input id="ass" type="range" min="1" max="100" value="6"></label></div>
+<div id="as"><button id="asb" type="button">▶ גלילה אוטומטית</button><label>מהירות <input id="ass" type="range" min="1" max="40" value="6"></label></div>
 <script>
 (function(){
   var on=false,acc=0,last=0,btn=document.getElementById('asb'),sp=document.getElementById('ass');
-  try{var s=localStorage.getItem('hk-as-speed');if(s)sp.value=s;}catch(e){}
+  try{var s=parseInt(localStorage.getItem('hk-as-speed2'),10);if(s>=1&&s<=40)sp.value=s;}catch(e){}
   function step(t){
     if(!on)return;
     var dt=Math.min(t-last,100);last=t;
@@ -544,7 +544,7 @@ function toggleKey(btn){
   function start(){on=true;acc=0;last=performance.now();btn.textContent='⏸ עצור גלילה';requestAnimationFrame(step);}
   function stop(){on=false;btn.textContent='▶ גלילה אוטומטית';}
   btn.addEventListener('click',function(){on?stop():start();});
-  sp.addEventListener('input',function(){try{localStorage.setItem('hk-as-speed',sp.value);}catch(e){}});
+  sp.addEventListener('input',function(){try{localStorage.setItem('hk-as-speed2',sp.value);}catch(e){}});
   ['wheel','touchstart'].forEach(function(ev){window.addEventListener(ev,function(){if(on)stop();},{passive:true});});
   window.addEventListener('keydown',function(e){if(on&&(e.key===' '||e.key==='Escape')){stop();}});
 })();
