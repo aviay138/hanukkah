@@ -41,6 +41,11 @@ body.orig .co{display:inline}
 .csvg-fing{fill:#14101c;font-size:8px;font-weight:700;font-family:Arial}
 footer{max-width:760px;margin:0 auto;padding:18px 14px 40px;color:#7d7260;font-size:.78rem;text-align:center}
 footer b{color:#b7a98a}
+#as{position:fixed;bottom:14px;left:50%;transform:translateX(-50%);z-index:9;display:flex;align-items:center;gap:10px;background:#241a38f2;border:1px solid #f5c96b88;border-radius:999px;padding:8px 14px;box-shadow:0 4px 18px #000a;direction:rtl}
+#as button{background:#f5c96b;color:#14101c;border:0;border-radius:999px;font:700 .95rem Heebo,Arial,sans-serif;padding:6px 16px;cursor:pointer}
+#as label{color:#cbb98e;font-size:.8rem;display:flex;align-items:center;gap:6px}
+#as input{width:110px;accent-color:#f5c96b}
+body{padding-bottom:80px}
 </style>
 </head>
 <body>
@@ -455,6 +460,28 @@ function toggleKey(btn){
     b.textContent = orig ? 'מעבר לגרסה הקלה (אקורדים פשוטים)' : 'מעבר למפתח המקורי (G#m)';
   });
 }
+</script>
+<div id="as"><button id="asb" type="button">▶ גלילה אוטומטית</button><label>מהירות <input id="ass" type="range" min="1" max="10" value="3"></label></div>
+<script>
+(function(){
+  var on=false,acc=0,last=0,btn=document.getElementById('asb'),sp=document.getElementById('ass');
+  try{var s=localStorage.getItem('hk-as-speed');if(s)sp.value=s;}catch(e){}
+  function step(t){
+    if(!on)return;
+    var dt=Math.min(t-last,100);last=t;
+    acc+=dt/1000*sp.value*12;
+    var px=Math.floor(acc);
+    if(px>=1){acc-=px;var y=window.scrollY;window.scrollBy(0,px);
+      if(Math.abs(window.scrollY-y)<1&&px>0&&y+innerHeight>=document.documentElement.scrollHeight-2){stop();return;}}
+    requestAnimationFrame(step);
+  }
+  function start(){on=true;acc=0;last=performance.now();btn.textContent='⏸ עצור גלילה';requestAnimationFrame(step);}
+  function stop(){on=false;btn.textContent='▶ גלילה אוטומטית';}
+  btn.addEventListener('click',function(){on?stop():start();});
+  sp.addEventListener('input',function(){try{localStorage.setItem('hk-as-speed',sp.value);}catch(e){}});
+  ['wheel','touchstart'].forEach(function(ev){window.addEventListener(ev,function(){if(on)stop();},{passive:true});});
+  window.addEventListener('keydown',function(e){if(on&&(e.key===' '||e.key==='Escape')){stop();}});
+})();
 </script>
 </body>
 </html>
