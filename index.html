@@ -29,6 +29,9 @@ h2{color:#f5c96b;border-bottom:1px solid #f5c96b44;padding-bottom:6px;font-size:
 body.orig .ce{display:none}
 body.orig .co{display:inline}
 .dual-toggle{margin:6px 0}
+.alv-c{display:none}
+article.alvshow .alv-a{display:none}
+article.alvshow .alv-c{display:block}
 .tgl{background:#f5c96b22;color:#f5c96b;border:1px solid #f5c96b88;border-radius:999px;padding:4px 14px;font-size:.82rem;cursor:pointer;font-family:inherit}
 .src{color:#7d7260;font-size:.75rem;margin-top:10px}
 .memorial,.note{background:#241a38;border-right:3px solid #f5c96b;padding:10px 12px;border-radius:8px;font-size:.86rem;color:#d8cba8;margin:10px 0}
@@ -322,12 +325,26 @@ body{padding-bottom:80px}
 <article class="song" id="alhanisim">
 <h3>על הניסים</h3>
 <div class="credit">מילים: מתוך תפילת על הניסים | לחן: עממי (בתגובה באתר תו ישראלי מיוחס לדב פרימר, 1975)</div>
-<div class="note">קאפו 3 (לפי הצורות של האקורדים).</div>
+<div class="dual-toggle"><button type="button" class="tgl" onclick="toggleAlv(this)">מעבר לגרסה עם קאפו 3</button></div>
+<div class="alv-a">
+<div class="blabel">גרסה קלה (ללא קאפו)</div>
+<div class="line"><span class="u"><span class="c">Am</span><span class="t">על הניסים ועל </span></span><span class="u"><span class="c">Dm</span><span class="t">הפורקן </span></span></div>
+<div class="line"><span class="u"><span class="c">F</span><span class="t">ועל </span></span><span class="u"><span class="c">E</span><span class="t">הגבורות ועל </span></span><span class="u"><span class="c">F</span><span class="t">התשועות </span></span></div>
+<div class="line"><span class="u"><span class="c">Am</span><span class="t">ועל המלחמות שעשית </span></span><span class="u"><span class="c">Dm</span><span class="t">לאבותינו </span></span></div>
+<div class="line"><span class="u"><span class="c">Am</span><span class="t">בימים ההם בזמן </span></span><span class="u"><span class="c">G</span><span class="t">הזה </span></span></div>
+<div class="line"><span class="u"><span class="c">Am</span><span class="t">על הניסים ועל </span></span><span class="u"><span class="c">G</span><span class="t">הפורקן </span></span></div>
+<div class="line"><span class="u"><span class="c">F</span><span class="t">ועל הגבורות ועל </span></span><span class="u"><span class="c">Am</span><span class="t">התשועות </span></span></div>
+<div class="line"><span class="u"><span class="c">Am</span><span class="t">ועל המלחמות שעשית </span></span><span class="u"><span class="c">G</span><span class="t">לאבותינו </span></span></div>
+<div class="line"><span class="u"><span class="c">Am</span><span class="t">בימים ההם בזמן </span></span><span class="u"><span class="c">G</span><span class="t">הזה </span></span><span class="u"><span class="c">F</span><span class="t"></span></span></div>
+</div>
+<div class="alv-c">
+<div class="blabel">גרסה עם קאפו 3 (צורות האקורדים יחסית לקאפו)</div>
 <div class="line"><span class="u"><span class="c">D</span><span class="t">על הניסים </span></span><span class="u"><span class="c">Am</span><span class="t">ועל הפורקן </span></span><span class="u"><span class="c">E</span><span class="t">ועל הגבורות </span></span><span class="u"><span class="c">F</span><span class="t">ועל התשועות,</span></span></div>
 <div class="line"><span class="u"><span class="c">D</span><span class="t">ועל המלחמות </span></span><span class="u"><span class="c">Am</span><span class="t">שעשית </span></span><span class="u"><span class="c">Am</span><span class="t">לאבותינו </span></span><span class="u"><span class="c">E</span><span class="t">בימים ההם </span></span><span class="u"><span class="c">F</span><span class="t">בזמן הזה.</span></span></div>
 <div class="line"><span class="u"><span class="c">G</span><span class="t">על הניסים </span></span><span class="u"><span class="c">Am</span><span class="t">ועל הפורקן </span></span><span class="u"><span class="c">F</span><span class="t">ועל הגבורות </span></span><span class="u"><span class="c">Em</span><span class="t">ועל התשועות,</span></span></div>
 <div class="line"><span class="u"><span class="c">G</span><span class="t">ועל המלחמות </span></span><span class="u"><span class="c">Am</span><span class="t">שעשית </span></span><span class="u"><span class="c">Am</span><span class="t">לאבותינו </span></span><span class="u"><span class="c">Em</span><span class="t">בימים ההם בזמן הזה.</span></span></div>
-<div class="src">מקור: אקורדים: DatiChord (חידוש) ותנועת אריאל, שתי הגרסאות זהות; המילים אומתו מול tab4u וזמרשת</div>
+</div>
+<div class="src">מקור: הגרסה הקלה מ-tab4u; גרסת הקאפו: DatiChord (חידוש) ותנועת אריאל, שתי הגרסאות זהות; המילים אומתו מול tab4u וזמרשת</div>
 </article></section><section id="sec-late"><h2>שירים מאוחרים</h2><div class="note">בשיר של קרדונר מוצגת כברירת מחדל הגרסה הקלה (אקורדים פשוטים). לחיצה על הכפתור מציגה את המפתח המקורי.</div>
 <article class="song" id="kardoner">
 <h3>מעוז צור (ברסלב) - יוסף קרדונר</h3>
@@ -463,6 +480,11 @@ body{padding-bottom:80px}
 <p>נבנה באהבה לאביחי · חנוכה תשפ"ו 🕎</p>
 </footer>
 <script>
+function toggleAlv(btn){
+  var art=btn.closest('article');
+  art.classList.toggle('alvshow');
+  btn.textContent = art.classList.contains('alvshow') ? 'מעבר לגרסה הקלה (Am)' : 'מעבר לגרסה עם קאפו 3';
+}
 function toggleKey(btn){
   document.body.classList.toggle('orig');
   var orig = document.body.classList.contains('orig');
