@@ -95,40 +95,88 @@ body.ix-open #ixo{display:block}
 #ixd .ixh{display:flex;justify-content:space-between;align-items:center;font-weight:700;color:#f5c96b}
 #ixd .ixh button{background:none;border:0;color:#f3ead8;font-size:1.4rem;cursor:pointer}
 </style>
-<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700;900&family=Heebo:wght@400;500;700&display=swap" rel="stylesheet">
-<style id="v2">
-html{scroll-behavior:smooth}
-body{background:radial-gradient(900px 600px at 50% -80px,#2b3a7a 0,transparent 70%),#0b1030;color:#f6efe0}
-header{background:none;padding:34px 16px 8px}
-.menorah{width:min(320px,76vw);display:block;margin:0 auto 6px;overflow:visible}
-.fl{animation:flick 1.7s ease-in-out infinite}
-@keyframes flick{0%,100%{transform:scale(1)}35%{transform:scale(.93,1.08)}65%{transform:scale(1.05,.95)}}
-@media(prefers-reduced-motion:reduce){.fl{animation:none}html{scroll-behavior:auto}}
-h1{font-family:'Frank Ruhl Libre',serif;font-weight:900;font-size:clamp(2.2rem,8vw,3.8rem);line-height:1.1;background:linear-gradient(180deg,#fff3cf,#e9b95a);-webkit-background-clip:text;background-clip:text;color:transparent}
-.subtitle{color:#b9c3ee;max-width:520px;margin:12px auto 0}
-nav{background:#0b1030e8;border-bottom:1px solid #e9b95a33;gap:6px;padding:8px}
-nav a{white-space:nowrap;font-size:.88rem;padding:5px 12px;color:#ffe4a6;border-color:#e9b95a66}
-nav a:hover{background:#e9b95a;color:#0b1030}
-section{scroll-margin-top:64px}
-h2{font-family:'Frank Ruhl Libre',serif;font-size:1.9rem;text-align:center;border:0;color:#ffe4a6;margin:34px 0 8px}
-h2::after{content:"";display:block;width:70px;height:3px;border-radius:3px;background:#e9b95a;margin:6px auto 0}
-article.song,.paperwrap .paper{background:#fffaf0;border-radius:22px;border-top:6px solid #e9b95a;padding:26px 22px 20px;margin:22px 0;box-shadow:0 18px 44px #0007;scroll-margin-top:70px}
-article.song h3,.paperwrap .ptitle{font-family:'Frank Ruhl Libre',serif;font-weight:900;font-size:1.75rem;color:#16205a}
-article.song .c,.paperwrap .paper .c{color:#b4530a}
-article.song .blabel,.paperwrap .ptsub{color:#2c47a8}
-article.song .tgl{background:#16205a;color:#fff;border:0;padding:8px 18px}
-.note,.memorial{border-radius:12px}
-.dict-card{background:#fffaf0;color:#16205a;border-radius:16px;padding:10px;border:0}
-.chord-svg{color:#16205a}.csvg-name{fill:#b4530a}.csvg-fing{fill:#fff}.csvg-fret,.csvg-mute{fill:#56608c}
-#as,#ixb{background:#141c4cf2;border-color:#e9b95a88}
-#ixd{background:#111845}
-#zoom{display:flex;gap:4px}#as #zoom button{background:transparent;color:#ffe4a6;border:1px solid #e9b95a88;padding:4px 10px}
-@media(max-width:520px){#as{gap:8px;padding:7px 10px;width:max-content;max-width:96vw}#as input{width:64px}#as label{font-size:0}#as button{font-size:.85rem;padding:6px 12px}article.song,.paperwrap .paper{padding:22px 14px 16px}}
+<style id="v3">@font-face{font-family:Kar;src:url(fonts/Karantina-Bold.ttf);font-weight:700;font-display:swap}
+@font-face{font-family:Kar;src:url(fonts/Karantina-Light.ttf);font-weight:300;font-display:swap}
+@font-face{font-family:FR;src:url(fonts/FrankRuhlLibre.ttf);font-weight:300 900;font-display:swap}
+@font-face{font-family:Ru;src:url(fonts/Rubik.ttf);font-weight:300 900;font-display:swap}
+:root{--night:#1d1a4e;--ink:#262159;--cream:#fff6e6;--butter:#ffd466;--apricot:#ff8f5e;--pink:#ffb4bd;--sky:#9db7ff;--warm:0}
+body{background:var(--night);color:var(--cream);font-family:Ru,Arial,sans-serif;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(120% 80% at 50% 110%,#ff9d6b 0,#8a4a8f 40%,transparent 75%);opacity:var(--warm);pointer-events:none}
+header{background:none;padding:30px 18px 26px;position:relative}
+h1{font-family:Kar,Impact,sans-serif;font-weight:700;font-size:clamp(5.4rem,27vw,13rem);line-height:.76;color:var(--cream);letter-spacing:0;margin-top:8px}
+h1 span{display:block}h1 .o{color:var(--butter)}
+h1 small{display:block;font:300 .36em/1.1 Kar,sans-serif;color:var(--pink);margin-top:.35em;letter-spacing:.04em}
+.subtitle{font-family:FR,serif;font-size:1.05rem;color:#cfd0ff;max-width:440px;margin:14px auto 0}
+.lamp{width:min(430px,94vw);display:block;margin:0 auto;overflow:visible;touch-action:manipulation}
+.cd{cursor:pointer;outline:none}.cd:focus-visible rect.hit{stroke:#fff;stroke-width:2;stroke-dasharray:3 4}
+.flame{transform:scale(0);transition:transform .45s cubic-bezier(.3,1.8,.5,1);transform-box:fill-box;transform-origin:50% 100%}
+.lit .flame{transform:scale(1)}.lit .flame g{animation:flick 1.6s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 100%}
+@keyframes flick{0%,100%{transform:rotate(-3deg) scale(1)}50%{transform:rotate(4deg) scale(.92,1.1)}}
+.hint{font-family:FR,serif;font-style:italic;color:var(--butter);min-height:1.6em;margin-top:4px}
+nav{background:#1d1a4ee6;border:0;flex-wrap:wrap;gap:6px;padding:8px}
+nav a{font-family:Kar,sans-serif;font-size:1.45rem;line-height:1;padding:6px 14px 5px;border:0;color:var(--ink);background:var(--cream)}
+nav a:nth-child(2){background:var(--butter)}nav a:nth-child(3){background:var(--pink)}nav a:nth-child(4){background:var(--sky)}
+section{scroll-margin-top:70px}
+h2{font-family:Kar,sans-serif;font-weight:700;font-size:clamp(3.6rem,14vw,6rem);line-height:.9;text-align:center;border:0;color:var(--butter);margin:56px 0 18px}
+h2::after{content:"";display:block;width:150px;height:14px;margin:8px auto 0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 150 14'%3E%3Cpath d='M3 9q12-9 24-1t24 0 24-1 24 1 24 0 24-3' fill='none' stroke='%23ffb4bd' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E") center/contain no-repeat}
+article.song,.paperwrap .paper{--tint:var(--butter);background:var(--cream);color:var(--ink);border:2px solid var(--ink);border-radius:150px 150px 20px 20px/74px 74px 20px 20px;padding:40px 22px 24px;margin:34px 0 46px;box-shadow:10px 10px 0 var(--tint);position:relative;scroll-margin-top:90px}
+article.song:nth-of-type(4n+2){--tint:var(--pink)}article.song:nth-of-type(4n+3){--tint:var(--sky)}article.song:nth-of-type(4n){--tint:var(--apricot)}
+.doodle{display:block;width:76px;height:76px;margin:-6px auto 6px;transform:rotate(-6deg);transition:transform .4s}
+article.song:hover .doodle{transform:rotate(8deg)}
+article.song h3,.paperwrap .ptitle{font-family:Kar,sans-serif;font-weight:700;font-size:clamp(2.7rem,10vw,3.7rem);line-height:.92;color:var(--ink);margin:0 0 8px}
+.paperwrap .ptsub{font:italic 500 1.05rem FR,serif;color:#b0476a;margin-top:2px}
+article.song .credit{font-family:FR,serif;font-style:italic;color:#6a5f8f}
+article.song .t,.paperwrap .paper .t{font-family:FR,serif;font-size:1.16rem;color:var(--ink)}
+article.song .c,.paperwrap .paper .c{font-family:Ru,sans-serif;font-weight:700;color:#c24a1d}
+article.song .blabel{display:inline-block;background:var(--tint);color:var(--ink);border-radius:99px;padding:1px 14px;margin:18px 0 6px;font:700 1.25rem Kar,sans-serif}
+article.song .tgl{background:var(--ink);color:var(--cream);border:0;padding:9px 18px}
+.note,.memorial,article.song .note,article.song .memorial{background:#ffe9c4;color:var(--ink);border:1.5px dashed var(--ink);border-radius:14px}
+.dict-card{background:var(--cream);color:var(--ink);border:2px solid var(--ink);border-radius:50px 50px 14px 14px;padding:10px 6px;box-shadow:4px 4px 0 var(--sky)}
+.chord-svg{color:var(--ink)}.csvg-name{fill:#c24a1d}.csvg-fing{fill:var(--cream)}.csvg-fret,.csvg-mute{fill:#6a5f8f}
+footer{color:#b9b6e6}footer b{color:var(--cream)}
+#as,#ixb{background:var(--cream);border:2px solid var(--ink);box-shadow:4px 4px 0 var(--apricot);color:var(--ink)}
+#as button{background:var(--ink);color:var(--cream)}#as label{color:var(--ink)}#as input{accent-color:#c24a1d}
+#ixd{background:var(--night)}
+#zoom{display:flex;gap:4px}#as #zoom button{background:transparent;color:var(--ink);border:1.5px solid var(--ink);padding:4px 10px}
+@media(max-width:520px){#as{gap:8px;padding:7px 10px;width:max-content;max-width:94vw}#as input{width:60px}#as label{font-size:0}#as button{font-size:.85rem;padding:6px 12px}article.song,.paperwrap .paper{padding:36px 14px 18px;box-shadow:6px 6px 0 var(--tint)}}
+@media(prefers-reduced-motion:reduce){.lit .flame g{animation:none}.flame,.doodle{transition:none}}
+
+/* sharp + festive pass */
+body{font-family:Ru,Arial,sans-serif;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+header{padding:0 16px 22px;overflow:hidden}
+.lights{display:block;width:100%;height:46px;margin-bottom:6px}
+.lights circle{animation:blink 2.4s ease-in-out infinite}@keyframes blink{50%{opacity:.45}}
+.spark{position:absolute;color:var(--butter);font-size:1.3rem;pointer-events:none;animation:blink 3s ease-in-out infinite}
+.lamp{width:min(360px,92vw)}
+h1{font-size:clamp(5.6rem,25vw,9rem);line-height:.8;margin-top:2px;text-shadow:5px 5px 0 #c2467a}
+h1 .o{display:block}h1 small{font:800 1.5rem/1.2 Ru,sans-serif;color:var(--pink);margin-top:.7em;text-shadow:none}
+@media(min-width:760px){h1 span{display:inline-block;margin:0 .08em}}
+.subtitle{font:500 1.05rem/1.5 Ru,sans-serif;color:#e3e2ff}
+.hint{font:700 1rem Ru,sans-serif;font-style:normal}
+nav a{font:700 .95rem/1.2 Ru,sans-serif;padding:8px 14px}
+h2,article.song h3,.paperwrap .ptitle{font-family:Ru,sans-serif;font-weight:900;letter-spacing:-.01em}
+h2{font-size:clamp(2.2rem,9vw,3.4rem);line-height:1.1}
+article.song h3,.paperwrap .ptitle{font-size:clamp(1.7rem,7.4vw,2.3rem);line-height:1.15;color:var(--ink)}
+.paperwrap .ptsub{font:700 1rem Ru,sans-serif;color:#b0306a}
+article.song .credit{font:400 .88rem Ru,sans-serif;font-style:normal;color:#544a80}
+article.song .t,.paperwrap .paper .t,.paperwrap .teh,.paperwrap .shehe,.paperwrap .pend{font-family:Ru,sans-serif}
+article.song .t,.paperwrap .paper .t{font-size:1.12rem;font-weight:400;color:#17133f}
+article.song .c,.paperwrap .paper .c{font-size:.86rem;font-weight:800;color:#c8380c}
+article.song .blabel{font:700 .9rem Ru,sans-serif;padding:3px 14px}
+.flame circle{fill:url(#halo);opacity:1}
+#ixb{position:static;font:700 .85rem Ru,sans-serif;background:var(--butter);border:0;box-shadow:none;color:var(--ink);padding:7px 12px;white-space:nowrap}
+@media(max-width:520px){#as{gap:6px;padding:6px 8px}#as input{width:42px}#as button,#ixb{font-size:.78rem;padding:6px 9px}#as #zoom button{padding:4px 7px}}
+@media(prefers-reduced-motion:reduce){.lights circle,.spark{animation:none}}
+/* reading room: nothing floats over the lyrics */
+body{padding-bottom:66px}
+#as{left:0;right:0;bottom:0;transform:none;width:100%;max-width:none;justify-content:center;border:0;border-top:3px solid var(--butter);border-radius:0;box-shadow:none;padding:9px 8px calc(9px + env(safe-area-inset-bottom))}
+nav{background:var(--night);backdrop-filter:none}
+@media(max-width:520px){#as{width:100%;max-width:none}nav{flex-wrap:nowrap;gap:4px;padding:7px 5px}nav a{font-size:.74rem;padding:7px 8px}section{scroll-margin-top:52px}article.song,.paperwrap .paper{scroll-margin-top:60px}}
 </style>
 </head>
 <body>
-<header><svg class="menorah" viewBox="0 0 300 160" aria-hidden="true"><defs><radialGradient id="glow"><stop offset="0" stop-color="#ffd56b" stop-opacity=".55"/><stop offset="1" stop-color="#ffd56b" stop-opacity="0"/></radialGradient></defs><rect x="26" y="70" width="8" height="40" rx="2" fill="#6f8fe0"/><g class="fl" style="animation-delay:-0.00s;transform-origin:30px 66px"><ellipse cx="30" cy="57" rx="11" ry="19" fill="url(#glow)"/><path d="M30 46c8 10 7 20 0 21c-7-1-8-11 0-21z" fill="#ffcf5c"/></g><rect x="56" y="70" width="8" height="40" rx="2" fill="#6f8fe0"/><g class="fl" style="animation-delay:-0.23s;transform-origin:60px 66px"><ellipse cx="60" cy="57" rx="11" ry="19" fill="url(#glow)"/><path d="M60 46c8 10 7 20 0 21c-7-1-8-11 0-21z" fill="#ffcf5c"/></g><rect x="86" y="70" width="8" height="40" rx="2" fill="#6f8fe0"/><g class="fl" style="animation-delay:-0.46s;transform-origin:90px 66px"><ellipse cx="90" cy="57" rx="11" ry="19" fill="url(#glow)"/><path d="M90 46c8 10 7 20 0 21c-7-1-8-11 0-21z" fill="#ffcf5c"/></g><rect x="116" y="70" width="8" height="40" rx="2" fill="#6f8fe0"/><g class="fl" style="animation-delay:-0.69s;transform-origin:120px 66px"><ellipse cx="120" cy="57" rx="11" ry="19" fill="url(#glow)"/><path d="M120 46c8 10 7 20 0 21c-7-1-8-11 0-21z" fill="#ffcf5c"/></g><rect x="176" y="70" width="8" height="40" rx="2" fill="#6f8fe0"/><g class="fl" style="animation-delay:-0.92s;transform-origin:180px 66px"><ellipse cx="180" cy="57" rx="11" ry="19" fill="url(#glow)"/><path d="M180 46c8 10 7 20 0 21c-7-1-8-11 0-21z" fill="#ffcf5c"/></g><rect x="206" y="70" width="8" height="40" rx="2" fill="#6f8fe0"/><g class="fl" style="animation-delay:-1.15s;transform-origin:210px 66px"><ellipse cx="210" cy="57" rx="11" ry="19" fill="url(#glow)"/><path d="M210 46c8 10 7 20 0 21c-7-1-8-11 0-21z" fill="#ffcf5c"/></g><rect x="236" y="70" width="8" height="40" rx="2" fill="#6f8fe0"/><g class="fl" style="animation-delay:-1.38s;transform-origin:240px 66px"><ellipse cx="240" cy="57" rx="11" ry="19" fill="url(#glow)"/><path d="M240 46c8 10 7 20 0 21c-7-1-8-11 0-21z" fill="#ffcf5c"/></g><rect x="266" y="70" width="8" height="40" rx="2" fill="#6f8fe0"/><g class="fl" style="animation-delay:-1.61s;transform-origin:270px 66px"><ellipse cx="270" cy="57" rx="11" ry="19" fill="url(#glow)"/><path d="M270 46c8 10 7 20 0 21c-7-1-8-11 0-21z" fill="#ffcf5c"/></g><rect x="146" y="44" width="8" height="66" rx="2" fill="#6f8fe0"/><g class="fl" style="animation-delay:-1.84s;transform-origin:150px 40px"><ellipse cx="150" cy="31" rx="11" ry="19" fill="url(#glow)"/><path d="M150 20c8 10 7 20 0 21c-7-1-8-11 0-21z" fill="#ffcf5c"/></g><g stroke="#e9b95a" stroke-width="6" fill="none" stroke-linecap="round"><path d="M22 112H278"/><path d="M150 112V145"/><path d="M110 150Q150 136 190 150"/></g></svg>
-<h1>שירי חנוכה באקורדים</h1>
+<header>
+<svg class="lights" viewBox="0 0 800 46" preserveAspectRatio="xMidYMin slice" aria-hidden="true"><path d="M0 4 q50 30 100 0 q50 30 100 0 q50 30 100 0 q50 30 100 0 q50 30 100 0 q50 30 100 0 q50 30 100 0 q50 30 100 0" fill="none" stroke="#8f8cc9" stroke-width="2"/><circle cx="22" cy="18" r="7" fill="#ffd466" style="animation-delay:-0.00s"/><circle cx="50" cy="24" r="7" fill="#ffb4bd" style="animation-delay:-0.31s"/><circle cx="78" cy="18" r="7" fill="#9db7ff" style="animation-delay:-0.62s"/><circle cx="122" cy="18" r="7" fill="#ff8f5e" style="animation-delay:-0.93s"/><circle cx="150" cy="24" r="7" fill="#8ee3c0" style="animation-delay:-1.24s"/><circle cx="178" cy="18" r="7" fill="#ffd466" style="animation-delay:-1.55s"/><circle cx="222" cy="18" r="7" fill="#ffb4bd" style="animation-delay:-1.86s"/><circle cx="250" cy="24" r="7" fill="#9db7ff" style="animation-delay:-2.17s"/><circle cx="278" cy="18" r="7" fill="#ff8f5e" style="animation-delay:-2.48s"/><circle cx="322" cy="18" r="7" fill="#8ee3c0" style="animation-delay:-2.79s"/><circle cx="350" cy="24" r="7" fill="#ffd466" style="animation-delay:-3.10s"/><circle cx="378" cy="18" r="7" fill="#ffb4bd" style="animation-delay:-3.41s"/><circle cx="422" cy="18" r="7" fill="#9db7ff" style="animation-delay:-3.72s"/><circle cx="450" cy="24" r="7" fill="#ff8f5e" style="animation-delay:-4.03s"/><circle cx="478" cy="18" r="7" fill="#8ee3c0" style="animation-delay:-4.34s"/><circle cx="522" cy="18" r="7" fill="#ffd466" style="animation-delay:-4.65s"/><circle cx="550" cy="24" r="7" fill="#ffb4bd" style="animation-delay:-4.96s"/><circle cx="578" cy="18" r="7" fill="#9db7ff" style="animation-delay:-5.27s"/><circle cx="622" cy="18" r="7" fill="#ff8f5e" style="animation-delay:-5.58s"/><circle cx="650" cy="24" r="7" fill="#8ee3c0" style="animation-delay:-5.89s"/><circle cx="678" cy="18" r="7" fill="#ffd466" style="animation-delay:-6.20s"/><circle cx="722" cy="18" r="7" fill="#ffb4bd" style="animation-delay:-6.51s"/><circle cx="750" cy="24" r="7" fill="#9db7ff" style="animation-delay:-6.82s"/><circle cx="778" cy="18" r="7" fill="#ff8f5e" style="animation-delay:-7.13s"/></svg><span class="spark" style="top:80px;right:6%;animation-delay:-0.0s" aria-hidden="true">✦</span><span class="spark" style="top:190px;left:8%;animation-delay:-0.5s" aria-hidden="true">✦</span><span class="spark" style="top:330px;right:11%;animation-delay:-1.0s" aria-hidden="true">✦</span><span class="spark" style="top:420px;left:5%;animation-delay:-1.5s" aria-hidden="true">✦</span><span class="spark" style="top:520px;right:7%;animation-delay:-2.0s" aria-hidden="true">✦</span><svg class="lamp" viewBox="0 0 400 235"><defs><radialGradient id="halo"><stop offset="0" stop-color="#ffd466" stop-opacity=".6"/><stop offset="1" stop-color="#ffd466" stop-opacity="0"/></radialGradient></defs><g class="cd" role="button" tabindex="0" aria-label="הדלקת נר"><rect class="hit" x="9" y="48" width="38" height="109" fill="transparent"/><path d="M20 96q8 -5 16 0l1 62h-16z" fill="#ffb4bd" stroke="#262159" stroke-width="2.5" stroke-linejoin="round"/><path d="M28 94q2 -6 0 -9" stroke="#fff6e6" stroke-width="2.5" fill="none" stroke-linecap="round"/><g class="flame"><g><circle cx="28" cy="72" r="27" fill="#ffd466" opacity=".2"/><path d="M28 52c13 17 14 33 0 35c-14 -2 -13 -18 0 -35z" fill="#ffd466"/><path d="M28 68c6 8 6 17 0 18c-6 -1 -6 -10 0 -18z" fill="#ff8f5e"/></g></g></g><g class="cd" role="button" tabindex="0" aria-label="הדלקת נר"><rect class="hit" x="49" y="40" width="38" height="117" fill="transparent"/><path d="M60 88q8 -5 16 0l-2 70h-16z" fill="#9db7ff" stroke="#262159" stroke-width="2.5" stroke-linejoin="round"/><path d="M68 86q2 -6 0 -9" stroke="#fff6e6" stroke-width="2.5" fill="none" stroke-linecap="round"/><g class="flame"><g><circle cx="68" cy="64" r="27" fill="#ffd466" opacity=".2"/><path d="M68 44c13 17 14 33 0 35c-14 -2 -13 -18 0 -35z" fill="#ffd466"/><path d="M68 60c6 8 6 17 0 18c-6 -1 -6 -10 0 -18z" fill="#ff8f5e"/></g></g></g><g class="cd" role="button" tabindex="0" aria-label="הדלקת נר"><rect class="hit" x="89" y="51" width="38" height="106" fill="transparent"/><path d="M100 99q8 -5 16 0l2 59h-16z" fill="#ff8f5e" stroke="#262159" stroke-width="2.5" stroke-linejoin="round"/><path d="M108 97q2 -6 0 -9" stroke="#fff6e6" stroke-width="2.5" fill="none" stroke-linecap="round"/><g class="flame"><g><circle cx="108" cy="75" r="27" fill="#ffd466" opacity=".2"/><path d="M108 55c13 17 14 33 0 35c-14 -2 -13 -18 0 -35z" fill="#ffd466"/><path d="M108 71c6 8 6 17 0 18c-6 -1 -6 -10 0 -18z" fill="#ff8f5e"/></g></g></g><g class="cd" role="button" tabindex="0" aria-label="הדלקת נר"><rect class="hit" x="129" y="42" width="38" height="115" fill="transparent"/><path d="M140 90q8 -5 16 0l-1 68h-16z" fill="#fff6e6" stroke="#262159" stroke-width="2.5" stroke-linejoin="round"/><path d="M148 88q2 -6 0 -9" stroke="#fff6e6" stroke-width="2.5" fill="none" stroke-linecap="round"/><g class="flame"><g><circle cx="148" cy="66" r="27" fill="#ffd466" opacity=".2"/><path d="M148 46c13 17 14 33 0 35c-14 -2 -13 -18 0 -35z" fill="#ffd466"/><path d="M148 62c6 8 6 17 0 18c-6 -1 -6 -10 0 -18z" fill="#ff8f5e"/></g></g></g><g class="cd" role="button" tabindex="0" aria-label="הדלקת נר"><rect class="hit" x="233" y="45" width="38" height="112" fill="transparent"/><path d="M244 93q8 -5 16 0l1 65h-16z" fill="#9db7ff" stroke="#262159" stroke-width="2.5" stroke-linejoin="round"/><path d="M252 91q2 -6 0 -9" stroke="#fff6e6" stroke-width="2.5" fill="none" stroke-linecap="round"/><g class="flame"><g><circle cx="252" cy="69" r="27" fill="#ffd466" opacity=".2"/><path d="M252 49c13 17 14 33 0 35c-14 -2 -13 -18 0 -35z" fill="#ffd466"/><path d="M252 65c6 8 6 17 0 18c-6 -1 -6 -10 0 -18z" fill="#ff8f5e"/></g></g></g><g class="cd" role="button" tabindex="0" aria-label="הדלקת נר"><rect class="hit" x="273" y="38" width="38" height="119" fill="transparent"/><path d="M284 86q8 -5 16 0l-2 72h-16z" fill="#ffb4bd" stroke="#262159" stroke-width="2.5" stroke-linejoin="round"/><path d="M292 84q2 -6 0 -9" stroke="#fff6e6" stroke-width="2.5" fill="none" stroke-linecap="round"/><g class="flame"><g><circle cx="292" cy="62" r="27" fill="#ffd466" opacity=".2"/><path d="M292 42c13 17 14 33 0 35c-14 -2 -13 -18 0 -35z" fill="#ffd466"/><path d="M292 58c6 8 6 17 0 18c-6 -1 -6 -10 0 -18z" fill="#ff8f5e"/></g></g></g><g class="cd" role="button" tabindex="0" aria-label="הדלקת נר"><rect class="hit" x="313" y="50" width="38" height="107" fill="transparent"/><path d="M324 98q8 -5 16 0l2 60h-16z" fill="#fff6e6" stroke="#262159" stroke-width="2.5" stroke-linejoin="round"/><path d="M332 96q2 -6 0 -9" stroke="#fff6e6" stroke-width="2.5" fill="none" stroke-linecap="round"/><g class="flame"><g><circle cx="332" cy="74" r="27" fill="#ffd466" opacity=".2"/><path d="M332 54c13 17 14 33 0 35c-14 -2 -13 -18 0 -35z" fill="#ffd466"/><path d="M332 70c6 8 6 17 0 18c-6 -1 -6 -10 0 -18z" fill="#ff8f5e"/></g></g></g><g class="cd" role="button" tabindex="0" aria-label="הדלקת נר"><rect class="hit" x="353" y="43" width="38" height="114" fill="transparent"/><path d="M364 91q8 -5 16 0l0 67h-16z" fill="#ff8f5e" stroke="#262159" stroke-width="2.5" stroke-linejoin="round"/><path d="M372 89q2 -6 0 -9" stroke="#fff6e6" stroke-width="2.5" fill="none" stroke-linecap="round"/><g class="flame"><g><circle cx="372" cy="67" r="27" fill="#ffd466" opacity=".2"/><path d="M372 47c13 17 14 33 0 35c-14 -2 -13 -18 0 -35z" fill="#ffd466"/><path d="M372 63c6 8 6 17 0 18c-6 -1 -6 -10 0 -18z" fill="#ff8f5e"/></g></g></g><g class="cd lit sham"><rect class="hit" x="181" y="12" width="38" height="145" fill="transparent"/><path d="M192 60q8 -5 16 0l1 98h-16z" fill="#ffd466" stroke="#262159" stroke-width="2.5" stroke-linejoin="round"/><path d="M200 58q2 -6 0 -9" stroke="#fff6e6" stroke-width="2.5" fill="none" stroke-linecap="round"/><g class="flame"><g><circle cx="200" cy="36" r="27" fill="#ffd466" opacity=".2"/><path d="M200 16c13 17 14 33 0 35c-14 -2 -13 -18 0 -35z" fill="#ffd466"/><path d="M200 32c6 8 6 17 0 18c-6 -1 -6 -10 0 -18z" fill="#ff8f5e"/></g></g></g><g fill="none" stroke="#262159" stroke-width="15" stroke-linecap="round"><path d="M16 161q92 7 184 0t184 1M200 163v46M154 218q46-17 92 0"/></g><g fill="none" stroke="#ffd466" stroke-width="9" stroke-linecap="round"><path d="M16 161q92 7 184 0t184 1M200 163v46M154 218q46-17 92 0"/></g></svg><div class="hint" aria-live="polite">מדליקים נרות…</div><h1><span>שירי</span><span class="o">חנוכה</span><small>באקורדים</small></h1>
 <p class="subtitle">אקורדים ומילים, מהדלקת הנרות ועד השירים החדשים — כולם אומתו מול מקורות</p>
 </header>
 <nav><a href="#sec-hadlaka">סדר ההדלקה</a><a href="#sec-classic">שירים קלאסיים</a><a href="#sec-late">שירים מאוחרים</a><a href="#sec-dict">מילון אקורדים</a></nav>
@@ -597,6 +645,20 @@ document.getElementById('ixc').addEventListener('click',close);
 document.addEventListener('keydown',function(e){if(e.key==='Escape')close();});
 })();</script>
 <script>(function(){
+var st='stroke="#262159" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"';
+var D=[
+'<g '+st+'><path d="M34 8h12v12H34z" fill="#ff8f5e"/><path d="M18 20h44v28L40 72 18 48z" fill="#9db7ff"/><path d="M31 35q4 5 8 0M45 35q4 5 8 0M35 45q6 6 12 0" fill="none"/></g>',
+'<g '+st+'><path d="M10 48c0-40 60-40 60 0c0 24-60 24-60 0z" fill="#ffd466"/><path d="M28 26q12-12 24 0q-3 10-12 6q-9 5-12-6z" fill="#ff8f5e"/><path d="M26 47q4 4 8 0M46 47q4 4 8 0M35 56q5 5 10 0" fill="none"/></g>',
+'<g '+st+'><path d="M31 10h18v10H31z" fill="#ff8f5e"/><path d="M32 20q-22 14-18 34q3 18 26 18t26-18q4-20-18-34z" fill="#ffb4bd"/><path d="M40 36c9 11 10 20 0 22c-10-2-9-11 0-22z" fill="#ffd466"/></g>',
+'<g '+st+'><path d="M40 8l9 20 22 3-16 15 4 22-19-11-19 11 4-22L9 31l22-3z" fill="#ffd466"/><path d="M31 38v2M49 38v2M35 47q5 4 10 0" fill="none"/></g>'];
+document.querySelectorAll('article.song').forEach(function(a,i){var s=document.createElementNS('http://www.w3.org/2000/svg','svg');s.setAttribute('viewBox','0 0 80 80');s.setAttribute('class','doodle');s.setAttribute('aria-hidden','true');s.innerHTML=D[i%D.length];a.insertBefore(s,a.firstChild)});
+var c=[].slice.call(document.querySelectorAll('.cd:not(.sham)')),h=document.querySelector('.hint'),N=['נר ראשון','נר שני','נר שלישי','נר רביעי','נר חמישי','נר שישי','נר שביעי','חג אורים שמח'];
+function light(g){if(g.classList.contains('lit'))return;g.classList.add('lit');h.textContent=N[document.querySelectorAll('.cd.lit:not(.sham)').length-1]}
+c.forEach(function(g){g.addEventListener('click',function(){light(g)});g.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();light(g)}})});
+function warm(){var m=document.documentElement.scrollHeight-innerHeight;document.documentElement.style.setProperty('--warm',m>0?Math.min(.75,scrollY/m):0)}
+addEventListener('scroll',warm,{passive:true});warm();
+c.slice().reverse().forEach(function(g,i){setTimeout(function(){light(g)},350+i*260)});
+var x=document.getElementById('ixb');document.getElementById('as').appendChild(x);
 var z=1;try{z=parseFloat(localStorage.getItem('hk-zoom'))||1}catch(e){}
 function ap(){document.querySelectorAll('article.song,.paperwrap .paper').forEach(function(e){e.style.zoom=z});try{localStorage.setItem('hk-zoom',z)}catch(e){}}
 var box=document.createElement('span');box.id='zoom';
